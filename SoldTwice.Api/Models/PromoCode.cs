@@ -9,7 +9,7 @@ public class PromoCode
    public int UsesCount { get; set; }
    public DateTime ValidFrom { get; set; }
    public DateTime ValidUntil { get; set; }
-   public required Organizer Organizer { get; set; }
+   public Organizer Organizer { get; set; } = null!;
    public long OrganizerId { get; set; }
    public DateTime CreatedAt { get; set; }
    public DateTime UpdatedAt { get; set; }

@@ -8,7 +8,7 @@ public class Ticket
     public required string Code { get; set; }
     public required string HolderName { get; set; }
     public required decimal PricePaid  { get; set; }
-    public DateTime UsedAt { get; set; }
+    public DateTime? UsedAt { get; set; }
     public TicketStatus Status { get; set; } 
     public long OrderId { get; set; }
     public required Order Order { get; set; } = null!;

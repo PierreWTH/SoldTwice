@@ -1,4 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using SoldTwice.Api.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+if (builder.Environment.IsDevelopment())
+{
+    builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
+}
+
+builder.Services.AddDbContext<SoldTwiceContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
 // Add services to the container.
 

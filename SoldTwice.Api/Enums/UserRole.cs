@@ -1,6 +1,6 @@
 namespace SoldTwice.Api.Enum;
 
-public enum UserRoles
+public enum UserRole
 {
     Customer,
     OrganizerStaff,

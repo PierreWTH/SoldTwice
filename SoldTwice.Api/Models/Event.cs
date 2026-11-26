@@ -1,3 +1,5 @@
+using SoldTwice.Api.Enum;
+
 namespace SoldTwice.Api.Models;
 
 public class Event
@@ -10,6 +12,8 @@ public class Event
     public long OrganizerId { get; set; }
     public Organizer Organizer { get; set; } = null!;
     public ICollection<TicketCategory> TicketCategories { get; set; } = [];
+    public EventStatuts Status { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
+    
 }
