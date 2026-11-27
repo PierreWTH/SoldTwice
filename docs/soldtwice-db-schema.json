@@ -1,22 +1,22 @@
 {
   "format": "meriz-mcd",
   "version": 2,
-  "name": "Nouveau document",
+  "name": "SoldTwice",
   "mcd": {
     "properties": [
       {
         "id": "28e0d5e9-49eb-46a2-94e3-6b5adc041488",
-        "name": "id 1",
+        "name": "eventId",
         "type": "entier"
       },
       {
         "id": "5a86d5ef-9d92-4a2e-8da2-b76649d66a1f",
-        "name": "id 2",
+        "name": "organizerId",
         "type": "entier"
       },
       {
         "id": "19fb50c3-5684-4273-88e5-3f6bbcc99864",
-        "name": "name",
+        "name": "organizerName",
         "type": "texte"
       },
       {
@@ -31,17 +31,17 @@
       },
       {
         "id": "648545c4-48ae-454b-826d-4e1dc59451fe",
-        "name": "id 4",
+        "name": "ticketCategoryId",
         "type": "entier"
       },
       {
         "id": "ec493945-e3ba-4293-acad-8265ac4fa3f9",
-        "name": "id 5",
+        "name": "userId",
         "type": "entier"
       },
       {
         "id": "56fa74ae-6950-4006-891d-03223b32b8c8",
-        "name": "id 6",
+        "name": "orderId",
         "type": "entier"
       },
       {
@@ -71,12 +71,12 @@
       },
       {
         "id": "02e36888-5f5c-4752-a5ed-cfb0483db51c",
-        "name": "id 7",
+        "name": "promoCodeId",
         "type": "entier"
       },
       {
         "id": "d735bb31-33a1-44b8-8512-69aba72f80f2",
-        "name": "id 8",
+        "name": "ticketId",
         "type": "entier"
       },
       {
@@ -86,17 +86,17 @@
       },
       {
         "id": "f808f938-77a7-473b-b1b8-a40ea7b15810",
-        "name": "name",
+        "name": "promoCode",
         "type": "texte"
       },
       {
         "id": "7a7ac886-3801-43d9-8279-2059a3ee6c54",
-        "name": "begin_date",
+        "name": "validFrom",
         "type": "date"
       },
       {
         "id": "5c0902ee-8142-4abb-8040-a823551c16f1",
-        "name": "end_date",
+        "name": "validUntil",
         "type": "date"
       },
       {
@@ -106,7 +106,102 @@
       },
       {
         "id": "f33916f9-fe32-4c98-a7dd-ec31d1784863",
-        "name": "code",
+        "name": "ticketCode",
+        "type": "texte"
+      },
+      {
+        "id": "53baaea6-b3bf-4a19-bc4b-2823565a958d",
+        "name": "passwordHash",
+        "type": "texte"
+      },
+      {
+        "id": "615b893d-995f-453f-b0cb-5abeae036b4d",
+        "name": "eventName",
+        "type": "texte"
+      },
+      {
+        "id": "d0759d58-c1fa-4b1f-829a-6ebf7c7eb994",
+        "name": "eventDescription",
+        "type": "texte"
+      },
+      {
+        "id": "1e98d988-4d56-42a6-b7cb-625cd3272130",
+        "name": "location",
+        "type": "texte"
+      },
+      {
+        "id": "86a3d85b-5787-48a1-91ca-7ce03f276447",
+        "name": "date",
+        "type": "date"
+      },
+      {
+        "id": "cf9fb260-6acd-48e7-b0b7-796d2b2cab28",
+        "name": "",
+        "type": "texte"
+      },
+      {
+        "id": "ecaca0be-5a78-4153-bcac-b1cb2ef96306",
+        "name": "amount",
+        "type": "decimal"
+      },
+      {
+        "id": "ac8aaf06-ba12-4d99-b27e-6a09c978ad88",
+        "name": "orderStatus",
+        "type": "texte"
+      },
+      {
+        "id": "7d5cd934-5488-49c7-a6ee-c925fa227e10",
+        "name": "maxUses",
+        "type": "entier"
+      },
+      {
+        "id": "b50b4087-373e-44a8-825c-ffc1f3ec6c4d",
+        "name": "usesCount",
+        "type": "entier"
+      },
+      {
+        "id": "e6cf165b-6177-40f0-b4d8-5cd5019f55e6",
+        "name": "holderName",
+        "type": "texte"
+      },
+      {
+        "id": "0a52d7b1-69f6-4ae1-bd1e-6feaa512f477",
+        "name": "pricePaid",
+        "type": "decimal"
+      },
+      {
+        "id": "726fbf38-4972-49a0-92fb-6c62334d01ae",
+        "name": "usedAt",
+        "type": "date"
+      },
+      {
+        "id": "eb332400-37d0-4efa-90c7-b6d9c85d234a",
+        "name": "ticketStatus",
+        "type": "texte"
+      },
+      {
+        "id": "cf8e5d2a-d4a2-4c82-b232-9148bef67446",
+        "name": "ticketCategoryDescription",
+        "type": "texte"
+      },
+      {
+        "id": "c782c26e-3276-4708-b2ec-b69f324caa0a",
+        "name": "quota",
+        "type": "entier"
+      },
+      {
+        "id": "55ed187d-c562-4fda-93f9-6ade3b11dc34",
+        "name": "salesStart",
+        "type": "date"
+      },
+      {
+        "id": "170dea9e-931b-419d-b446-0f0a3d34fd64",
+        "name": "salesEnd",
+        "type": "date"
+      },
+      {
+        "id": "5791d95a-ed2f-4e54-939e-f527f3e254aa",
+        "name": "email",
         "type": "texte"
       }
     ],
@@ -118,6 +213,22 @@
           {
             "propertyId": "28e0d5e9-49eb-46a2-94e3-6b5adc041488",
             "isIdentifier": true
+          },
+          {
+            "propertyId": "615b893d-995f-453f-b0cb-5abeae036b4d",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "d0759d58-c1fa-4b1f-829a-6ebf7c7eb994",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "1e98d988-4d56-42a6-b7cb-625cd3272130",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "86a3d85b-5787-48a1-91ca-7ce03f276447",
+            "isIdentifier": false
           }
         ]
       },
@@ -131,10 +242,6 @@
           },
           {
             "propertyId": "19fb50c3-5684-4273-88e5-3f6bbcc99864",
-            "isIdentifier": false
-          },
-          {
-            "propertyId": "f8b4661d-930c-40d4-a677-1090fb3f7040",
             "isIdentifier": false
           },
           {
@@ -158,12 +265,28 @@
           {
             "propertyId": "de5a4440-e516-4da9-bf15-bc9ff1db9fdc",
             "isIdentifier": false
+          },
+          {
+            "propertyId": "cf8e5d2a-d4a2-4c82-b232-9148bef67446",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "c782c26e-3276-4708-b2ec-b69f324caa0a",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "55ed187d-c562-4fda-93f9-6ade3b11dc34",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "170dea9e-931b-419d-b446-0f0a3d34fd64",
+            "isIdentifier": false
           }
         ]
       },
       {
         "id": "e78df22c-71ff-44d2-bb26-78c98f6a0140",
-        "name": "User",
+        "name": "Users",
         "attributes": [
           {
             "propertyId": "ec493945-e3ba-4293-acad-8265ac4fa3f9",
@@ -180,6 +303,14 @@
           {
             "propertyId": "50e0f290-35b8-48d6-9024-c607a8480844",
             "isIdentifier": false
+          },
+          {
+            "propertyId": "53baaea6-b3bf-4a19-bc4b-2823565a958d",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "5791d95a-ed2f-4e54-939e-f527f3e254aa",
+            "isIdentifier": false
           }
         ]
       },
@@ -193,6 +324,14 @@
           },
           {
             "propertyId": "a9940993-fc4e-4486-97ea-945ed03b4966",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "ecaca0be-5a78-4153-bcac-b1cb2ef96306",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "ac8aaf06-ba12-4d99-b27e-6a09c978ad88",
             "isIdentifier": false
           }
         ]
@@ -216,6 +355,14 @@
           {
             "propertyId": "5c0902ee-8142-4abb-8040-a823551c16f1",
             "isIdentifier": false
+          },
+          {
+            "propertyId": "7d5cd934-5488-49c7-a6ee-c925fa227e10",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "b50b4087-373e-44a8-825c-ffc1f3ec6c4d",
+            "isIdentifier": false
           }
         ]
       },
@@ -229,6 +376,22 @@
           },
           {
             "propertyId": "f33916f9-fe32-4c98-a7dd-ec31d1784863",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "e6cf165b-6177-40f0-b4d8-5cd5019f55e6",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "0a52d7b1-69f6-4ae1-bd1e-6feaa512f477",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "726fbf38-4972-49a0-92fb-6c62334d01ae",
+            "isIdentifier": false
+          },
+          {
+            "propertyId": "eb332400-37d0-4efa-90c7-b6d9c85d234a",
             "isIdentifier": false
           }
         ]
@@ -459,8 +622,8 @@
       "y": 979.2000122070312
     },
     "07233b14-8c5d-45cf-9923-f33fd7bf682f": {
-      "x": 423.5,
-      "y": 1182.2000122070312
+      "x": 483.9718612954289,
+      "y": 1208.2859131580003
     },
     "40c5264c-4a70-4e7f-87d2-e01fd4df3ec1": {
       "x": 811.5,
@@ -471,20 +634,20 @@
       "y": 1132.7000122070312
     },
     "8c5a5edd-c73b-4621-b6e1-3c28e0180e60": {
-      "x": 189.5,
-      "y": 1194.2000122070312
+      "x": 183.57138614750698,
+      "y": 1238.0717547154798
     },
     "3074f094-3434-437e-8933-9b0927385b5d": {
-      "x": 359,
-      "y": 1219.7000122070312
+      "x": 359.63294552126405,
+      "y": 1265.1137249933045
     },
     "831cdf16-be6b-44d3-b48e-49756eb95d2d": {
       "x": 719,
       "y": 1207.7000122070312
     },
     "c80808a8-e9cf-4780-81a3-ed73a37aad67": {
-      "x": 700.5,
-      "y": 801.2000122070312
+      "x": 750.3003563609414,
+      "y": 810.6857943710202
     },
     "15d88bc0-bba9-49c4-8263-15f1c32d4124": {
       "x": 871.5,
@@ -550,7 +713,19 @@
       "5c0902ee-8142-4abb-8040-a823551c16f1": "DATE",
       "7a7ac886-3801-43d9-8279-2059a3ee6c54": "DATE",
       "a9940993-fc4e-4486-97ea-945ed03b4966": "DECIMAL(10,2)",
-      "de5a4440-e516-4da9-bf15-bc9ff1db9fdc": "DECIMAL(10,2)"
+      "de5a4440-e516-4da9-bf15-bc9ff1db9fdc": "DECIMAL(10,2)",
+      "86a3d85b-5787-48a1-91ca-7ce03f276447": "DATE",
+      "ecaca0be-5a78-4153-bcac-b1cb2ef96306": "DECIMAL(10,2)",
+      "ac8aaf06-ba12-4d99-b27e-6a09c978ad88": "ENUM('Pending,','    Paid,','    Refunded,','    Cancelled,')",
+      "7d5cd934-5488-49c7-a6ee-c925fa227e10": "INT",
+      "b50b4087-373e-44a8-825c-ffc1f3ec6c4d": "INT",
+      "0a52d7b1-69f6-4ae1-bd1e-6feaa512f477": "DECIMAL(10,2)",
+      "726fbf38-4972-49a0-92fb-6c62334d01ae": "DATE",
+      "eb332400-37d0-4efa-90c7-b6d9c85d234a": "ENUM('Pending,','    Valid,','    Used,','    Refunded')",
+      "cf8e5d2a-d4a2-4c82-b232-9148bef67446": "TEXT",
+      "c782c26e-3276-4708-b2ec-b69f324caa0a": "INT",
+      "55ed187d-c562-4fda-93f9-6ade3b11dc34": "DATE",
+      "170dea9e-931b-419d-b446-0f0a3d34fd64": "DATE"
     }
   }
 }
