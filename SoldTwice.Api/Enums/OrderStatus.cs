@@ -1,4 +1,4 @@
-namespace SoldTwice.Api.Enum;
+namespace SoldTwice.Api.Enums;
 
 public enum OrderStatus
 {

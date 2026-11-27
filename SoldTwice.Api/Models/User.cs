@@ -1,4 +1,4 @@
-using SoldTwice.Api.Enum;
+using SoldTwice.Api.Enums;
 
 namespace SoldTwice.Api.Models;
 
