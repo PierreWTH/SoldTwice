@@ -1,0 +1,30 @@
+name: .NET CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+      
+      # echoue avant le build si packet introuvable  
+      - name: Restore
+        run: dotnet restore
+          
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+        
+      - name: Tests
+        run: dotnet test --configuration Release --no-build --verbosity normal
