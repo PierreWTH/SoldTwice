@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="SoldTwice.Api.Tests/SoldTwice.Api.Tests.csproj" />
   <Project Path="SoldTwice.Api/SoldTwice.Api.csproj" />
 </Solution>
