@@ -15,6 +15,7 @@ builder.Services.AddDbContext<SoldTwiceContext>((sp, options) =>
 
 // Add services to the container.
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddScoped<TokenService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
