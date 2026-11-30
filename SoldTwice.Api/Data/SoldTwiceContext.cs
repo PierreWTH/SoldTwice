@@ -33,6 +33,7 @@ public class SoldTwiceContext(DbContextOptions<SoldTwiceContext> options) : DbCo
         modelBuilder.Entity<Organizer>(organizer =>
         {
             organizer.Property(o => o.Siret).HasMaxLength(14);
+            organizer.HasIndex(o => o.Siret).IsUnique();
             organizer.Property(o => o.Name).HasMaxLength(200);
         });
 

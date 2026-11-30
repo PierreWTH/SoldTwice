@@ -8,8 +8,8 @@ if (builder.Environment.IsDevelopment())
     builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
 }
 
-builder.Services.AddDbContext<SoldTwiceContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<SoldTwiceContext>((sp, options) =>
+    options.UseSqlServer(sp.GetRequiredService<IConfiguration>().GetConnectionString("Default")));
 
 // Add services to the container.
 
