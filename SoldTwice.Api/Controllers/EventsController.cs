@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SoldTwice.Api.Data;
 using SoldTwice.Api.Dtos;
+using SoldTwice.Api.Enums;
 using SoldTwice.Api.Models;
 
 namespace SoldTwice.Api.Controllers;
@@ -14,14 +15,15 @@ public class EventsController(SoldTwiceContext context) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<EventResponse>>> GetEvents()
     {
-        var events = await context.Events.Select(e =>  EventResponse.FromEntity(e)).ToListAsync();
+        var events = await context.Events.Where(e => e.Status == EventStatus.Published).Select(e =>  EventResponse.FromEntity(e)).ToListAsync();
         return Ok(events);
     }
 
     [HttpGet("{id:long}")]
     public async Task<ActionResult<EventResponse>> GetEvent(long id)
     {
-        var e = await context.Events.FindAsync(id);
+        var e = await context.Events
+            .SingleOrDefaultAsync(ev => ev.Id == id && ev.Status == EventStatus.Published);
 
         if (e is null) return NotFound();
 
