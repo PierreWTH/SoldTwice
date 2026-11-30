@@ -7,7 +7,7 @@ using SoldTwice.Api.Models;
 namespace SoldTwice.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/events")]
 public class EventsController(SoldTwiceContext context) : ControllerBase
 {
         

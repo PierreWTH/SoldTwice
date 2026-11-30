@@ -7,7 +7,7 @@ using SoldTwice.Api.Models;
 namespace SoldTwice.Api.Controllers;
 
 [ApiController]
-[Route("api/organizers/{organizerId:long}/[controller]")]
+[Route("api/organizers/{organizerId:long}/promocodes")]
 public class PromoCodesController(SoldTwiceContext context) : ControllerBase
 {
         
