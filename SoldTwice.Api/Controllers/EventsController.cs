@@ -18,7 +18,7 @@ public class EventsController(SoldTwiceContext context) : ControllerBase
         return Ok(events);
     }
 
-    [HttpGet("{id}:long")]
+    [HttpGet("{id:long}")]
     public async Task<ActionResult<EventResponse>> GetEvent(long id)
     {
         var e = await context.Events.FindAsync(id);
@@ -41,7 +41,7 @@ public class EventsController(SoldTwiceContext context) : ControllerBase
         return CreatedAtAction(nameof(GetEvent), new { id = ev.Id }, EventResponse.FromEntity(ev));
     }
 
-    [HttpPut("{id}:long")]
+    [HttpPut("{id:long}")]
     public async Task<ActionResult<EventResponse>> UpdateEvent(long id, UpdateEventRequest request)
     {
 
@@ -56,7 +56,7 @@ public class EventsController(SoldTwiceContext context) : ControllerBase
         
     }
 
-    [HttpDelete("{id}:long")]
+    [HttpDelete("{id:long}")]
     public async Task<IActionResult> DeleteEvent(long id)
     {
         var ev = await context.Events.FindAsync(id);

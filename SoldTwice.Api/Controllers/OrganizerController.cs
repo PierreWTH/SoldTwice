@@ -18,7 +18,7 @@ public class OrganizersController(SoldTwiceContext context) : ControllerBase
         return Ok(organizers);
     }
 
-    [HttpGet("{id}:long")]
+    [HttpGet("{id:long}")]
     public async Task<ActionResult<OrganizerResponse>> GetOrganizer(long id)
     {
         var o = await context.Organizers.FindAsync(id);
@@ -41,7 +41,7 @@ public class OrganizersController(SoldTwiceContext context) : ControllerBase
         return CreatedAtAction(nameof(GetOrganizer), new { id = o.Id }, OrganizerResponse.FromEntity(o));
     }
 
-    [HttpPut("{id}:long")]
+    [HttpPut("{id:long}")]
     public async Task<ActionResult<OrganizerResponse>> UpdateOrganizer(long id, UpdateOrganizerRequest request)
     {
         await SiretExistsAsync(request.Siret, id);
@@ -57,7 +57,7 @@ public class OrganizersController(SoldTwiceContext context) : ControllerBase
         
     }
 
-    [HttpDelete("{id}:long")]
+    [HttpDelete("{id:long}")]
     public async Task<IActionResult> DeleteOrganizer(long id)
     {
         var ev = await context.Organizers.FindAsync(id);
