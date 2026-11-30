@@ -7,15 +7,19 @@ public class PromoCodesTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     private readonly HttpClient _client = factory.CreateClient();
 
-    private static object NewPromoCode(string code) => new
+    private static object NewPromoCode(string code, int fromDays = 0, int untilDays = 30)
     {
-        code,
-        discountPercent = 20,
-        maxUses = 100,
-        validFrom = DateTime.UtcNow,
-        validUntil = DateTime.UtcNow.AddDays(30)
-    };
-    
+        var now = DateTime.UtcNow;
+        return new
+        {
+            code,
+            discountPercent = 20,
+            maxUses = 100,
+            validFrom = now.AddDays(fromDays),
+            validUntil = now.AddDays(untilDays)
+        };
+    }
+
     [Fact]
     public async Task Create_SameCodeOnOtherOrganizer_ReturnsCreated()
     {
@@ -39,5 +43,21 @@ public class PromoCodesTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var response = await _client.GetAsync($"/api/organizers/{orgB.Id}/promocodes/{codeOfA.Id}");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+    
+    [Theory]
+    [InlineData(0, 30, HttpStatusCode.Created)]      // période normale
+    [InlineData(10, 10, HttpStatusCode.BadRequest)]  // fin = début
+    [InlineData(30, 0, HttpStatusCode.BadRequest)]   // fin avant début
+    public async Task Create_ValidityPeriod_ReturnsExpectedStatus(
+        int fromDays, int untilDays, HttpStatusCode expected)
+    {
+        var org = await factory.CreateOrganizerAsync();
+
+        var response = await _client.PostAsJsonAsync(
+            $"/api/organizers/{org.Id}/promocodes",
+            NewPromoCode(TestData.UniqueCode(), fromDays, untilDays));
+
+        Assert.Equal(expected, response.StatusCode);
     }
 }

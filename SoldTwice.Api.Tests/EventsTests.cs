@@ -7,13 +7,13 @@ public class EventsTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     private readonly HttpClient _client = factory.CreateClient();
 
-    private static object NewEvent(long organizerId) => new
+    private static object NewEvent(long organizerId, DateTime date) => new
     {
         Name = "Event test",
         Location = "Paris",
-        Date = DateTime.UtcNow.AddMonths(1),
+        date,
         Status = EventStatus.Draft,
-        OrganizerId = organizerId,
+        organizerId,
         CreatedAt = DateTime.UtcNow,
         UpdatedAt = DateTime.UtcNow
     };
@@ -31,8 +31,22 @@ public class EventsTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         var organizer = factory.CreateOrganizerAsync();
         
-        var response = await _client.PostAsJsonAsync($"/api/events", NewEvent(organizer.Id));
+        var response = await _client.PostAsJsonAsync($"/api/events", NewEvent(organizer.Id,  DateTime.UtcNow.AddMonths(1)));
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+    }
+    
+    [Theory]
+    [InlineData(-1, HttpStatusCode.BadRequest)]   // hier
+    [InlineData(0, HttpStatusCode.BadRequest)]    // maintenant
+    [InlineData(30, HttpStatusCode.Created)]      // dans 30 jours
+    public async Task Create_EventDate_ReturnsExpectedStatus(int daysFromNow, HttpStatusCode expected)
+    {
+        var org = await factory.CreateOrganizerAsync();
+
+        var response = await _client.PostAsJsonAsync(
+            "/api/events", NewEvent(org.Id, DateTime.UtcNow.AddDays(daysFromNow)));
+
+        Assert.Equal(expected, response.StatusCode);
     }
 }
