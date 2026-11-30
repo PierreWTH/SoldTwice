@@ -19,11 +19,13 @@ public record PromoCodeResponse(
 }
     
 public record CreatePromoCodeRequest(
-    [Required, MaxLength(50)] string Code,
+    [Required, RegularExpression(@"^[A-Za-z0-9_-]{4,50}$",
+         ErrorMessage = "The code must contain 4 to 50 letters, digits, dashes or underscores.")]
+    string Code,
     [Required, Range(1,100)] decimal DiscountPercent,
     [Range(1,100000)] int MaxUses,
     [Required] DateTime ValidFrom,
-    [Required] DateTime ValidUntil)
+    [Required] DateTime ValidUntil) : IValidatableObject
     
 
 {
@@ -39,19 +41,23 @@ public record CreatePromoCodeRequest(
         CreatedAt = DateTime.UtcNow,
         UpdatedAt = DateTime.UtcNow
     };
+    
+    public IEnumerable<ValidationResult> Validate(ValidationContext context) =>
+        DateRangeValidator.Validate(ValidFrom, ValidUntil, nameof(ValidUntil));
 }
 
 public record UpdatePromoCodeRequest(
-    [Required, MaxLength(200)] string Code,
-    [Required] decimal DiscountPercent,
+    [Required, Range(1,100)] decimal DiscountPercent,
     [Range(1,100000)] int MaxUses,
     [Required] DateTime ValidFrom,
     [Required] DateTime ValidUntil
-    )
+    ) : IValidatableObject
 {
+    public IEnumerable<ValidationResult> Validate(ValidationContext context) =>
+        DateRangeValidator.Validate(ValidFrom, ValidUntil, nameof(ValidUntil));
+    
     public void  ApplyTo(PromoCode pc)
     {
-        pc.Code = Code;
         pc.DiscountPercent = DiscountPercent;
         pc.MaxUses = MaxUses;
         pc.ValidFrom = ValidFrom;
