@@ -24,4 +24,15 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     }
 
     public new async Task DisposeAsync() => await _db.DisposeAsync();
+    
+    public async Task<T> SeedAsync<T>(T entity) where T : class
+    {
+        using var scope = Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<SoldTwiceContext>();
+        db.Add(entity);
+        await db.SaveChangesAsync();
+        return entity;
+    }
+    
+    
 }
