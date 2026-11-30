@@ -41,4 +41,19 @@ public static class TestData
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         });
+    
+    public static Task<TicketCategory> CreateTicketCategoryAsync(
+        this ApiFactory factory, long eventId) =>
+        factory.SeedAsync(new TicketCategory()
+        {
+            Name = "Category test",
+            Description = "Category de test",
+            Price = 30,
+            Quota = 1000,
+            SalesStart = DateTime.Now,
+            SalesEnd = DateTime.Now.AddDays(8),
+            EventId = eventId,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        });
 }
