@@ -19,6 +19,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     {
         builder.UseSetting("ConnectionStrings:Default", _db.GetConnectionString());
         builder.UseSetting("Jwt:Key", _jwtKey);
+        builder.UseEnvironment("Testing");
     }
 
     public async Task InitializeAsync()
