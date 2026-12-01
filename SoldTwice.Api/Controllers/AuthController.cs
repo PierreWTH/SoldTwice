@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -12,6 +13,7 @@ namespace SoldTwice.Api.Controllers;
 [Route("api/auth")]
 public class AuthController(SoldTwiceContext context, IPasswordHasher<User> hasher, TokenService tokenService): ControllerBase
 {
+    [AllowAnonymous]
     [HttpPost("register")]
     public async Task<ActionResult<UserResponse>> Register(RegisterRequest request)
     {
@@ -29,7 +31,8 @@ public class AuthController(SoldTwiceContext context, IPasswordHasher<User> hash
         return StatusCode(StatusCodes.Status201Created, UserResponse.FromEntity(u));
         
     }
-
+    
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<TokenResponse>> Login(LoginRequest request)
     {
