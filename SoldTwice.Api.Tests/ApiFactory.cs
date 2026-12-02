@@ -1,9 +1,12 @@
+using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SoldTwice.Api.Data;
+using SoldTwice.Api.Enums;
+using SoldTwice.Api.Models;
 using Testcontainers.MsSql;
 
 namespace SoldTwice.Api.Tests;
@@ -39,6 +42,26 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         db.Add(entity);
         await db.SaveChangesAsync();
         return entity;
+    }
+    
+    public async Task<HttpClient> CreateClientAsAsync(UserRole role, long? organizerId = null)
+    {
+        var user = await SeedAsync(new User
+        {
+            Email = $"{Guid.NewGuid():N}@soldtwice.test",
+            Role = role,
+            OrganizerId = organizerId,
+            PasswordHash = string.Empty,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        });
+
+        using var scope = Services.CreateScope();
+        var token = scope.ServiceProvider.GetRequiredService<TokenService>().CreateToken(user);
+
+        var client = CreateClient();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token.AccessToken);
+        return client;
     }
     
     

@@ -1,12 +1,14 @@
 using System.Net;
+using SoldTwice.Api.Enums;
 using SoldTwice.Api.Models;
 
 namespace SoldTwice.Api.Tests;
 
 public class PromoCodesTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    private readonly HttpClient _client = factory.CreateClient();
-
+    
+    private readonly HttpClient _anonymousClient = factory.CreateClient();
+    
     private static object NewPromoCode(string code, int fromDays = 0, int untilDays = 30)
     {
         var now = DateTime.UtcNow;
@@ -23,11 +25,13 @@ public class PromoCodesTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Create_SameCodeOnOtherOrganizer_ReturnsCreated()
     {
+        var client = await factory.CreateClientAsAsync(UserRole.PlatformAdmin);
+        
         var orgA = await factory.CreateOrganizerAsync();
         var orgB = await factory.CreateOrganizerAsync();
         var existing = await factory.CreatePromoCodeAsync(orgA.Id);
 
-        var response = await _client.PostAsJsonAsync(
+        var response = await client.PostAsJsonAsync(
             $"/api/organizers/{orgB.Id}/promocodes", NewPromoCode(existing.Code));
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
@@ -36,11 +40,13 @@ public class PromoCodesTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Get_CodeOfOtherOrganizer_ReturnsNotFound()
     {
+        var client = await factory.CreateClientAsAsync(UserRole.PlatformAdmin);
+        
         var orgA = await factory.CreateOrganizerAsync();
         var orgB = await factory.CreateOrganizerAsync();
         var codeOfA = await factory.CreatePromoCodeAsync(orgA.Id);
 
-        var response = await _client.GetAsync($"/api/organizers/{orgB.Id}/promocodes/{codeOfA.Id}");
+        var response = await client.GetAsync($"/api/organizers/{orgB.Id}/promocodes/{codeOfA.Id}");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
@@ -52,9 +58,11 @@ public class PromoCodesTests(ApiFactory factory) : IClassFixture<ApiFactory>
     public async Task Create_ValidityPeriod_ReturnsExpectedStatus(
         int fromDays, int untilDays, HttpStatusCode expected)
     {
+        var client = await factory.CreateClientAsAsync(UserRole.PlatformAdmin);
+        
         var org = await factory.CreateOrganizerAsync();
 
-        var response = await _client.PostAsJsonAsync(
+        var response = await client.PostAsJsonAsync(
             $"/api/organizers/{org.Id}/promocodes",
             NewPromoCode(TestData.UniqueCode(), fromDays, untilDays));
 

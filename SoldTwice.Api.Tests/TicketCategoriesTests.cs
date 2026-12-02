@@ -1,11 +1,12 @@
 using System.Net;
+using SoldTwice.Api.Enums;
 using SoldTwice.Api.Models;
 
 namespace SoldTwice.Api.Tests;
 
 public class TicketCategoriesTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    private readonly HttpClient _client = factory.CreateClient();
+    private readonly HttpClient _anonymousClient = factory.CreateClient();
 
     private static object NewTicketCategory() => new
     {
@@ -19,10 +20,12 @@ public class TicketCategoriesTests(ApiFactory factory) : IClassFixture<ApiFactor
     [Fact]
     public async Task Create_ValidTicketCategory_ReturnsCreated()
     {
+        var client = await factory.CreateClientAsAsync(UserRole.PlatformAdmin);
+        
         var org = await factory.CreateOrganizerAsync();
         var ev = await factory.CreateEventAsync(org.Id);
         
-        var response = await _client.PostAsJsonAsync(
+        var response = await client.PostAsJsonAsync(
             $"/api/events/{ev.Id}/ticketcategories", NewTicketCategory());
         var body = await response.Content.ReadAsStringAsync();
         Assert.True(response.StatusCode == HttpStatusCode.Created, body);
@@ -32,15 +35,17 @@ public class TicketCategoriesTests(ApiFactory factory) : IClassFixture<ApiFactor
     [Fact]
     public async Task Get_CategoryOfOtherEvent_ReturnsNotFound()
     {
+        var client = await factory.CreateClientAsAsync(UserRole.PlatformAdmin);
+        
         var org = await factory.CreateOrganizerAsync();
         var ev1 = await factory.CreateEventAsync(org.Id);
         var ev2 = await factory.CreateEventAsync(org.Id);
         var ev2Tc = await factory.CreateTicketCategoryAsync(ev2.Id);
         
-        var ok = await _client.GetAsync($"/api/events/{ev2.Id}/ticketcategories/{ev2Tc.Id}");
+        var ok = await client.GetAsync($"/api/events/{ev2.Id}/ticketcategories/{ev2Tc.Id}");
         Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
         
-        var response = await _client.GetAsync(
+        var response = await client.GetAsync(
             $"/api/events/{ev1.Id}/ticketcategories/{ev2Tc.Id}");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
