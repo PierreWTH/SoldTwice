@@ -1,11 +1,12 @@
 using System.Net;
+using SoldTwice.Api.Enums;
 
 namespace SoldTwice.Api.Tests;
 
 public class OrganizersTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    private readonly HttpClient _client = factory.CreateClient();
-
+    
+    private readonly HttpClient _anonymousClient = factory.CreateClient();
     private static object NewOrganizer() => new
     {
         Name = "Org test",
@@ -16,7 +17,9 @@ public class OrganizersTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Fact]
     public async Task GetOrganizers_ReturnsOk()
     {
-        var response = await _client.GetAsync("/api/organizers");
+        var client = await factory.CreateClientAsAsync(UserRole.PlatformAdmin);
+        
+        var response = await client.GetAsync("/api/organizers");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
@@ -24,7 +27,8 @@ public class OrganizersTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Fact]
     public async Task CreateOrganizer_ReturnsOk()
     {
-        var response = await _client.PostAsJsonAsync($"/api/organizers", NewOrganizer());
+        var client = await factory.CreateClientAsAsync(UserRole.PlatformAdmin);
+        var response = await client.PostAsJsonAsync($"/api/organizers", NewOrganizer());
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }

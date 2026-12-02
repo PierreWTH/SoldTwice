@@ -1,0 +1,47 @@
+@baseUrl = http://localhost:5268
+
+### 1. Inscription → 201
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "pierre@test.dev",
+  "password": "MotDePasseSolide123!",
+  "firstName": "pierre"
+}
+
+> {% client.test("Returns 201", () => client.assert(response.status === 201)); %}
+
+### 2. Connexion → 200
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "pierre@test.dev",
+  "password": "MotDePasseSolide123!"
+}
+
+> {%
+    client.global.set("token", response.body.accessToken);
+    client.test("Returns 200", () => client.assert(response.status === 200)); 
+%}
+
+### 3. Liste publique des événements → 200
+GET {{baseUrl}}/api/events
+
+> {% client.test("Returns 200", () => client.assert(response.status === 200)); %}
+
+### 4. Création sans token → 401
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+
+{ "name": "Concert", "location": "Paris", "date": "2027-06-20T20:00:00Z", "organizerId": 1 }
+
+> {% client.test("Returns 401", () => client.assert(response.status === 401)); %}
+
+### 5. Création avec le token → 201
+POST {{baseUrl}}/api/events
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Concert", "location": "Paris", "date": "2027-06-20T20:00:00Z", "organizerId": 1 }

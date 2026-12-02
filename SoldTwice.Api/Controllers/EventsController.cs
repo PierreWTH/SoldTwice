@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SoldTwice.Api.Data;
@@ -11,14 +12,15 @@ namespace SoldTwice.Api.Controllers;
 [Route("api/events")]
 public class EventsController(SoldTwiceContext context) : ControllerBase
 {
-        
+    [AllowAnonymous]    
     [HttpGet]
     public async Task<ActionResult<IEnumerable<EventResponse>>> GetEvents()
     {
         var events = await context.Events.Where(e => e.Status == EventStatus.Published).Select(e =>  EventResponse.FromEntity(e)).ToListAsync();
         return Ok(events);
     }
-
+    
+    [AllowAnonymous]
     [HttpGet("{id:long}")]
     public async Task<ActionResult<EventResponse>> GetEvent(long id)
     {
