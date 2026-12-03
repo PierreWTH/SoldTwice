@@ -2,7 +2,8 @@ using System.Net;
 
 namespace SoldTwice.Api.Tests;
 
-public class OrganizersTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection(ApiCollection.Name)]
+public class OrganizersTests(ApiFactory factory)
 {
     private readonly HttpClient _client = factory.CreateClient();
 

@@ -3,7 +3,8 @@ using SoldTwice.Api.Models;
 
 namespace SoldTwice.Api.Tests;
 
-public class PromoCodesTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection(ApiCollection.Name)]
+public class PromoCodesTests(ApiFactory factory)
 {
     private readonly HttpClient _client = factory.CreateClient();
 
