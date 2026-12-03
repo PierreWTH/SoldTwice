@@ -3,7 +3,8 @@ using SoldTwice.Api.Enums;
 
 namespace SoldTwice.Api.Tests;
 
-public class EventsTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection(ApiCollection.Name)]
+public class EventsTests(ApiFactory factory)
 {
     
     private readonly HttpClient _anonymousClient = factory.CreateClient();
