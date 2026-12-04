@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using SoldTwice.Api.Data;
+using SoldTwice.Api.Enums;
 using SoldTwice.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -50,6 +51,12 @@ builder.Services.AddAuthorization(options =>
     options.FallbackPolicy = new AuthorizationPolicyBuilder()
         .RequireAuthenticatedUser()
         .Build();
+    
+    options.AddPolicy("OrganizerAdmin", p => p.RequireRole(nameof(UserRole.OrganizerAdmin)));
+    options.AddPolicy("OrganizerManager", p => p.RequireRole(
+        nameof(UserRole.OrganizerAdmin), nameof(UserRole.OrganizerStaff)));
+    options.AddPolicy("PlatformAdmin", p => p.RequireRole(nameof(UserRole.PlatformAdmin)));
+    
 });
 
 builder.Services.AddControllers();
