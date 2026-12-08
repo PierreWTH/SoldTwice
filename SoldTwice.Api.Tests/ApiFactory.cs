@@ -64,5 +64,11 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         return client;
     }
     
+    public async Task<T?> FindAsync<T>(long id) where T : class
+    {
+        using var scope = Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<SoldTwiceContext>();
+        return await db.Set<T>().FindAsync(id);
+    }
     
 }
