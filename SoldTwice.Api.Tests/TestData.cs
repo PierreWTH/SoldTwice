@@ -16,13 +16,13 @@ public static class TestData
             UpdatedAt = DateTime.UtcNow
         });
 
-    public static Task<Event> CreateEventAsync(this ApiFactory factory, long organizerId) =>
+    public static Task<Event> CreateEventAsync(this ApiFactory factory, long organizerId, EventStatus status = EventStatus.Draft) =>
         factory.SeedAsync(new Event
         {
             Name = "Event test",
             Location = "Paris",
             Date = DateTime.UtcNow.AddMonths(1),
-            Status = EventStatus.Draft,
+            Status = status,
             OrganizerId = organizerId,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
