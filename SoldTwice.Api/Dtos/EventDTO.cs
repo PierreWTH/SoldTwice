@@ -17,22 +17,20 @@ public record EventResponse(
     public static EventResponse FromEntity(Event e) =>
         new(e.Id, e.Name, e.Description, e.Location, e.Date, e.Status, e.OrganizerId);
 }
-    
+
 public record CreateEventRequest(
     [Required, MaxLength(200)] string Name,
     [MaxLength(2000)] string? Description,
     [Required, MaxLength(200)] string Location,
-    [Required, FutureDate] DateTime Date,
-    [Required] long OrganizerId)
-
+    [Required, FutureDate] DateTime Date)
 {
-    public Event ToEntity() => new()
+    public Event ToEntity(long organizerId) => new()
     {
         Name = Name,
         Description = Description,
         Location = Location,
         Date = Date,
-        OrganizerId = OrganizerId,
+        OrganizerId = organizerId,
         Status = EventStatus.Draft,
         CreatedAt = DateTime.UtcNow,
         UpdatedAt = DateTime.UtcNow
