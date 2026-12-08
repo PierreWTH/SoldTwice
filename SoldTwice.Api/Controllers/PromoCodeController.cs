@@ -1,12 +1,13 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SoldTwice.Api.Data;
 using SoldTwice.Api.Dtos;
-using SoldTwice.Api.Models;
 
 namespace SoldTwice.Api.Controllers;
 
 [ApiController]
+[Authorize(Policy = "OrganizerAdmin")]
 [Route("api/organizers/{organizerId:long}/promocodes")]
 public class PromoCodesController(SoldTwiceContext context) : ControllerBase
 {
@@ -14,6 +15,8 @@ public class PromoCodesController(SoldTwiceContext context) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PromoCodeResponse>>> GetPromoCodes(long organizerId)
     {
+        if (!User.BelongsTo(organizerId)) return Forbid();
+        
         if(!await OrganizerExistsAsync(organizerId)) return NotFound();
         
         var promoCodes = await context.PromoCodes
@@ -27,6 +30,8 @@ public class PromoCodesController(SoldTwiceContext context) : ControllerBase
     [HttpGet("{id:long}")]
     public async Task<ActionResult<PromoCodeResponse>> GetPromoCode(long organizerId, long id)
     {
+        if (!User.BelongsTo(organizerId)) return Forbid();
+        
         var pc = await context.PromoCodes
             .SingleOrDefaultAsync(p => p.Id == id && p.OrganizerId == organizerId);
         if (pc is null) return NotFound();
@@ -37,6 +42,9 @@ public class PromoCodesController(SoldTwiceContext context) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<PromoCodeResponse>> CreatePromoCode(long organizerId, CreatePromoCodeRequest request)
     {
+        
+        if (!User.BelongsTo(organizerId)) return Forbid();
+        
         if(!await OrganizerExistsAsync(organizerId)) return NotFound();
         
         var code = request.Code.ToUpperInvariant();
@@ -55,6 +63,8 @@ public class PromoCodesController(SoldTwiceContext context) : ControllerBase
     [HttpPut("{id:long}")]
     public async Task<ActionResult<PromoCodeResponse>> UpdatePromoCode(long organizerId, long id, UpdatePromoCodeRequest request)
     {
+        if (!User.BelongsTo(organizerId)) return Forbid();
+        
         var pc = await context.PromoCodes
             .SingleOrDefaultAsync(p => p.Id == id && p.OrganizerId == organizerId);
         
@@ -71,6 +81,10 @@ public class PromoCodesController(SoldTwiceContext context) : ControllerBase
     [HttpDelete("{id:long}")]
     public async Task<IActionResult> DeletePromoCode(long organizerId, long id)
     {
+        if (!User.BelongsTo(organizerId)) return Forbid();
+        
+        if(!await OrganizerExistsAsync(organizerId)) return NotFound();
+
         var pc = await context.PromoCodes
             .SingleOrDefaultAsync(p => p.Id == id && p.OrganizerId == organizerId);
         
