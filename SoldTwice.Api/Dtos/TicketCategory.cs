@@ -46,7 +46,7 @@ public record CreateTicketCategoryRequest(
 public record UpdateTicketCategoryRequest(
     [Required, MaxLength(100)] string Name,
     [MaxLength(1000)] string? Description,
-    [Range(typeof(decimal), "0.01", "100000")] decimal Price,
+    [Range(typeof(decimal), "0.01", "100000", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)] decimal Price,
     [Range(1, 100000)] int Quota,
     [Required] DateTime SalesStart,
     [Required] DateTime SalesEnd) : IValidatableObject
